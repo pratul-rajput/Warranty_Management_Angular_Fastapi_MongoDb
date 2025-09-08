@@ -1,0 +1,89 @@
+Heading: Angular frontend & python based API development using fastapi
+- **Problem Statement:** Warranty Management CRUD System
+- Managing product warranties is essential for manufacturers, retailers, and service providers to ensure customer satisfaction and legal compliance. Traditional warranty tracking methods often involve manual processes, scattered records, and lack of documentation integration, leading to inefficiencies and poor customer service. To address these challenges, we propose building a scalable, secure, and intelligent Warranty Management System using Python (FastAPI) and MongoDB, with Angular for the frontend.
+- **Description:**
+- **Backend API Features (FastAPI):**
+- The API will serve as the core engine of the system, offering:
+- **+ Create Warranty**
+- Add new warranty records with complete details:
+- Product ID (GUID), Product Name, Customer Name, Government ID, Purchase Date, Warranty Period (in months), Status (Active, Expired, Claimed),Contact Information, Document Upload (PDFs, scanned receipts, etc.)
+- **Read Warranty**
+- Retrieve:
+- Individual warranty by Product ID
+- All warranties with metadata and document download links
+- **Update Warranty**
+- Modify existing warranty information:
+- Change coverage dates, warranty period, or status
+- Replace or add new documents
+- **Delete Warranty**
+- Securely remove warranty records and associated documents
+- **Bulk Upload**
+- Insert multiple warranty records via CSV or Excel
+- **Automatic parsing and validation of bulk data**
+- **Frontend UI Features (Angular):**
+- The user interface will be intuitive and responsive, enabling:
+- **Warranty Dashboard**
+- View all warranties in a searchable, sortable table
+- Status indicators (Active, Expired, Claimed)
+- Direct links to download associated documents
+- **+ Add/Update Warranty**
+- Form-based entry for new warranties
+- Document upload during creation or update
+- Field validation for required inputs
+- **Bulk Upload**
+- Upload multiple warranties via CSV/Excel
+- Automatic parsing and validation
+- **Delete Warranty**
+- **Select and delete warranties with confirmation prompts**
+- **Automatic cleanup of associated documents**
+Task to do
+Sr.No Task
+1.
+Create warranty model Pydantic class in Python with fields:
+Product ID
+Product Name
+Customer Name
+Government ID
+Purchase Date
+Warranty Period (in months)
+Status (Literal: Active, Expired, Claimed)
+Contact Information
+Document Upload
+2.
+Create database table warranty in MongoDB Atlas with columns:
+Id (auto-generated)
+Product_id, product_name, customer_name, govt_id, purchase_date, warranty_period, status, contact_info
+Add sample data to the warranty table
+3. Save uploaded warranty documents locally in a folder named WarrantyDocuments
+4. Create Database Access Layer (DAL) for accessing data from MongoDB. Create a Python class with the following methods and proper error handling for each method.
+Add new warranty record with all details and documents:
+Product ID, Product Name, Customer Name, Government ID, Purchase Date, Warranty Period (in months), Status (Literal: Active, Expired, Claimed), Contact Information, Document Upload
+Update warranty record
+Modify existing policy information.
+Change coverage dates, premium amounts, or status
+Read warranty by product ID
+Read all warranties
+. Delete warranty
+Bulk Warranty Insertion
+5. Create Business Logic Layer (BLL) to manage business rules. Create a Python class with the following methods and error handling for each method:
+Add warranty -> Generate GUID for product_id, create subfolder in WarrantyDocuments, upload document
+Update warranty -> Check if new document already exists
+Get all warranties -> Fetch data + document paths from subfolders
+Get warranty by ID -> Fetch data + document paths from subfolder
+Delete warranty -> Check existence before deletion
+Bulk upload warranties
+6. Add FastAPI endpoints for the following operations:
+Add warranty -> /create_warranty (with validation)
+Update warranty -> /update_warranty/{product_id}
+Get all warranties -> /get_all_warranty
+Get warranty by ID -> /get_warranty/{product_id}
+Delete warranty -> /delete_warranty/{product_id}
+Bulk upload warranties
+7. Add logging mechanism using loguru or similar libraries to track and debug all data changes
+8. Add Auth0 JWT token-based authentication to secure API endpoints
+9. Create Angular app for UI with the following pages:
+A page for listing all policies, the page should also allow user to download the uploaded warranty documents, and delete warranty.
+Addition of new warranty, Add validation for required fields
+(Product ID, Product Name, Customer Name, Government ID, Purchase Date, Warranty Period (in months), Status (Literal: Active, Expired, Claimed), Contact Information, Document Upload)
+Updating existing warranty. Ensure validation same as add page exist.
+Bulk upload warranties.
